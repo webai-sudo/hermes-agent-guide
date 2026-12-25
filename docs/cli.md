@@ -93,10 +93,7 @@ hermes chat --query-file - < prompt.txt
 | `hermes model` | Choose the LLM provider and model. |
 | `hermes tools` | Configure which tools are enabled. |
 | `hermes config` | View/edit configuration (`get`, `set`, `unset`, `check`, `migrate`, `edit`). |
-| `hermes mcp list` | List configured MCP servers. |
-| `hermes mcp add NAME ...` | Add an MCP server. |
-| `hermes mcp configure NAME` | Choose which tools from an MCP server are exposed. |
-| `hermes mcp test NAME` | Probe an MCP server connection. |
+| `hermes mcp list` | List configured MCP servers (optional, user-installed). |
 | `hermes doctor` | Diagnose missing/misconfigured components. |
 | `hermes update` | Update a managed source checkout. |
 | `hermes uninstall` | Uninstall (preview with `--dry-run`; `--full` removes data). |

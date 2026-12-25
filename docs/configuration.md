@@ -1,6 +1,6 @@
 # Configuration
 
-This guide covers the settings you are likely to change: where config lives, secrets, models, agents/profiles, MCP servers, skills, and safety. It is intentionally basic; the full reference is enormous, and the official docs are authoritative.
+This guide covers the settings you are likely to change: where config lives, secrets, models, agents/profiles, skills, and safety. It is intentionally basic; the full reference is enormous, and the official docs are authoritative.
 
 > Last verified against the official docs: 2026-12-25.
 > Official page: <https://hermesagent.com/docs/user-guide/configuration>
@@ -11,7 +11,7 @@ On Windows, the default Hermes home is usually `%LOCALAPPDATA%\hermes\`. On macO
 
 ```
 %LOCALAPPDATA%\hermes\
-├── config.yaml      # non-secret settings (model, terminal, TTS, compression, tools, MCP)
+├── config.yaml      # non-secret settings (model, terminal, TTS, compression, tools)
 ├── .env             # secrets and environment values (API keys, tokens)
 ├── auth.json        # OAuth provider credentials (Nous Portal, etc.)
 ├── SOUL.md          # primary agent identity
@@ -28,7 +28,7 @@ Profiles/agents live under `%LOCALAPPDATA%\hermes\profiles\<name>\` (or `~/.herm
 
 ## 2. `config.yaml` vs `.env`
 
-- **`config.yaml`** holds non-secret settings: model, provider base URL, terminal backend, compression, display, toolsets, MCP server definitions (without secrets).
+- **`config.yaml`** holds non-secret settings: model, provider base URL, terminal backend, compression, display, and toolsets.
 - **`.env`** holds secrets and environment values: API keys, tokens, passwords, OAuth client secrets.
 
 Secrets in `config.yaml` work but are discouraged. Prefer `.env`, and reference the variable from config when the format supports it (for example `${MY_TOKEN}`).
@@ -122,7 +122,7 @@ An agent distribution can be a git repository that others install with `hermes p
 
 ## 6. MCP servers
 
-### MCP servers (optional)
+### Optional add-ons: MCP servers
 
 Hermes can connect to external MCP servers for extra tools, such as GitHub, file systems, or databases. Servers are installed on your machine only and never part of this guide.
 
@@ -157,7 +157,7 @@ approvals:
 
 YOLO mode bypasses approval prompts for the current session via `hermes --yolo`, `/yolo`, or `HERMES_YOLO_MODE=1`. It is a deliberate bypass, not a default.
 
-MCP servers can be marked `trust: untrusted`; every tool call then requires approval, and self-declared read-only hints are ignored for that purpose. `trust: full` is the default.
+Some servers can be marked `trust: untrusted`, which makes every tool call require approval; `trust: full` is the default.
 
 Before exposing an agent to messaging platforms or automation, review allowlists, approval modes for cron/single-query/unattended runs, and who can approve requests. See [Security](https://hermesagent.com/docs/user-guide/security).
 

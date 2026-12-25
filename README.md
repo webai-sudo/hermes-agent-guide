@@ -65,7 +65,7 @@ Hermes keeps **non-secret settings** in `config.yaml` and **secrets** in `.env` 
 - Never commit `.env`, `auth.json`, credentials, local profiles, manifests, or anything containing a real token/key. As published, this repository contains no secrets and no personal data.
 - A public repository is forever. Treat every commit as public, including deleted files in history.
 - Before publishing or sharing a folder, run a secret scan and check `git status` / `git diff --cached`. Remove anything sensitive before the first push.
-- Hermes has approval and safety controls (dangerous-command prompts, file-write safety, MCP trust levels). They are useful, but they are not a substitute for not putting secrets in a public place.
+- Hermes has approval and safety controls (dangerous-command prompts, file-write safety). They are useful, but they are not a substitute for not putting secrets in a public place.
 
 See [Security](https://hermesagent.com/docs/user-guide/security) and [Configuration → Credentials](https://hermesagent.com/docs/user-guide/configuration#configuration-precedence) in the official docs.
 

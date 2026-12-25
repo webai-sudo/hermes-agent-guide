@@ -19,9 +19,9 @@ hermes doctor
 - `hermes doctor` reports missing components, configuration problems, and storage issues.
 - `hermes config check` reports missing options and stale saved selections; `hermes config migrate` adds missing options interactively.
 - `hermes profile list` shows which agents exist and which gateway/alias they use.
-- `hermes doctor` shows configured MCP servers and whether they are enabled.
+- `hermes doctor` reports whether installed components are healthy.
 
-For an MCP problem, test the server directly:
+If an optional MCP server is not connecting, test it directly:
 
 ```bash
 hermes mcp test <name>
@@ -38,9 +38,9 @@ For a desktop problem, also check the app's update/log areas and confirm whether
 | `API key not set` | No provider credential for the selected model | Run `hermes model` or `hermes setup --portal`. Store keys in `.env`, not `config.yaml`. Use `hermes config set` for supported fields. |
 | Config changed but behavior unchanged | Wrong agent/profile/home, or a CLI override | Check `hermes config get KEY`, `hermes profile list`, and the session's agent. Remember CLI args override config for that invocation. |
 | Missing options after an update | Config schema advanced | `hermes config check`, then `hermes config migrate`. Keep a backup before migrating. |
-| MCP server not connecting | Server command/URL wrong, dependency missing, auth missing, or disabled | `hermes doctor`, `hermes mcp test <name>`, `hermes mcp get <name>`. For stdio, check the command and `--args` order (`--args` last). For OAuth, run `hermes mcp login <name>` or use the desktop authorize flow. Start a new session or `/reload mcp`. |
-| MCP tools not visible | Tool selection excludes them, server disabled, or session not reloaded | `hermes mcp configure <name>`; check `tools.include`/`tools.exclude`; start a new session or `/reload mcp`. |
-| MCP tool call hangs or times out | Server slow/unavailable, timeout too low | Check `hermes mcp test`; raise `timeout`/`connect_timeout` in the server entry if appropriate; fix the server. Do not raise timeouts to mask a broken server. |
+| An optional MCP server does not connect | Server command/URL wrong, dependency missing, auth missing, or disabled | `hermes mcp test <name>` and `hermes mcp get <name>`. For stdio, check that `--args` comes last. Start a new session or `/reload mcp` after changes. |
+| Optional MCP tools are not visible | Tool selection excludes them, server disabled, or session not reloaded | `hermes mcp configure <name>`; start a new session or `/reload mcp`. |
+| An optional MCP tool call hangs or times out | Server slow or unavailable, or the timeout is too low | Check `hermes mcp test`; raise the timeout only if the server is genuinely slow. Fix the server rather than masking it. |
 | Gateway not running after restart | Service/task failed, group policy, or profile mismatch | `hermes gateway status`; inspect `Hermes_Gateway` / `Hermes_Gateway_<profile>` with `schtasks /Query /TN ... /V /FO LIST`; check logs. |
 | Desktop app vanished after update | Package-owned files touched, update interrupted, or source build vs bundle mismatch | Reopen/relaunch the app; check the update log. For source builds, rebuild/relaunch. Do not edit package-owned files. Use the app's Update/Danger zone for supported paths. |
 | `?` or mojibake for non-ASCII | UTF-8 stdio not active / old console | Check `HERMES_DISABLE_WINDOWS_UTF8`; use Windows Terminal. This is a Windows console issue, not necessarily a model issue. |
@@ -68,7 +68,7 @@ Include:
 2. OS and build (Windows 11 22H2 vs Windows 10, etc.).
 3. The exact command and the full error output.
 4. `hermes doctor` / `hermes config check` output if relevant.
-5. Which agent/profile and MCP server (if any) were involved.
+5. Which agent/profile and optional MCP server (if any) were involved.
 6. What you changed immediately before the problem.
 
 Do not paste API keys, tokens, session cookies, or private file contents into a public issue. Redact them first.
@@ -79,8 +79,8 @@ Do not paste API keys, tokens, session cookies, or private file contents into a 
 hermes doctor                 # overall diagnosis
 hermes config check           # config/schema issues
 hermes config migrate         # add missing options interactively
-hermes doctor               # MCP servers
-hermes mcp test <name>        # probe one MCP server
+hermes doctor               # component health
+hermes mcp test <name>        # probe an optional MCP server
 hermes profile list           # agents/profiles
 hermes update --check         # is a source checkout newer?
 hermes worktree list          # audit worktrees
