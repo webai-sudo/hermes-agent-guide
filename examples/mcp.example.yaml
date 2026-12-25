@@ -1,0 +1,28 @@
+# MCP server examples. Do not put real secrets in this file.
+# Secrets belong in .env (for example %LOCALAPPDATA%\hermes\.env on Windows).
+# Reference environment variables with ${VAR} or ${env:VAR}.
+
+mcp_servers:
+  # Local stdio server: a local command started by Hermes.
+  filesystem:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-filesystem"
+      - "/path/to/folder"
+    enabled: true
+    timeout: 120
+    connect_timeout: 60
+
+  # Remote Streamable HTTP server (placeholder URL).
+  example:
+    url: https://mcp.example.com/mcp
+    enabled: true
+    # auth: oauth
+    # If the server needs a bearer token, keep it in .env and use:
+    # headers:
+    #   Authorization: "Bearer ${EXAMPLE_TOKEN}"
+    tools:
+      exclude:
+        - "delete_*"
+        - "*_admin"

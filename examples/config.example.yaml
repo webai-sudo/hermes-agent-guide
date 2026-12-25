@@ -1,0 +1,24 @@
+# Minimal starting point for Hermes Agent configuration.
+# Copy the keys you need; this is not a complete config.
+# Do not put real secrets in this file. Secrets belong in .env.
+
+model:
+  default: anthropic/claude-sonnet-4   # replace with your model
+  # provider: <provider>
+  # base_url: https://...
+  # api_mode: chat_completions
+
+compression:
+  enabled: true
+  threshold: 0.50
+
+# Add MCP servers here when you need external tools.
+# Keep secrets in .env and reference them with ${VAR} if supported.
+# mcp_servers:
+#   filesystem:
+#     command: npx
+#     args:
+#       - "-y"
+#       - "@modelcontextprotocol/server-filesystem"
+#       - "/path/to/folder"
+#     enabled: true
