@@ -7,6 +7,7 @@ It covers installation, first run, configuration, agents/profiles, secrets and p
 > **Source of truth:** the official Hermes Agent docs at <https://hermesagent.com/docs/>.
 > **Last verified:** 2026-12-25.
 > This is an independent guide and is not affiliated with, endorsed by, or sponsored by Nous Research or the Hermes Agent project.
+> Written by webai-sudo from the official Hermes Agent documentation. Verify commands against the docs before relying on them.
 
 ## What this guide is for
 
