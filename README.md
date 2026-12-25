@@ -8,6 +8,8 @@ It covers installation, first run, configuration, agents/profiles, secrets and p
 > **Last verified:** 2026-12-25.
 > This is an independent guide and is not affiliated with, endorsed by, or sponsored by Nous Research or the Hermes Agent project.
 > Written by webai-sudo from the official Hermes Agent documentation. Verify commands against the docs before relying on them.
+>
+> **About this project:** This project is public and open. The author is cautious about the internet, so this guide deliberately contains no secrets, API keys, or personal data. Everything else here is meant to be public and open. If you add your own keys, keep them in your local `.env`, not here.
 
 ## What this guide is for
 
