@@ -12,13 +12,5 @@ compression:
   enabled: true
   threshold: 0.50
 
-# Add MCP servers here when you need external tools.
-# Keep secrets in .env and reference them with ${VAR} if supported.
-# mcp_servers:
-#   filesystem:
-#     command: npx
-#     args:
-#       - "-y"
-#       - "@modelcontextprotocol/server-filesystem"
-#       - "/path/to/folder"
-#     enabled: true
+# Optional: add servers for external tools only if you need them.
+# Keep any secrets in .env and reference them with ${VAR} if supported.
