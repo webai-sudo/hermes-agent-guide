@@ -122,82 +122,16 @@ An agent distribution can be a git repository that others install with `hermes p
 
 ## 6. MCP servers
 
-MCP (Model Context Protocol) lets Hermes use tools from external servers: GitHub, databases, file systems, browser stacks, internal APIs, and more. MCP support ships with the standard install.
+### MCP servers (optional)
 
-### Add a server
+Hermes can connect to external MCP servers for extra tools, such as GitHub, file systems, or databases. Servers are installed on your machine only and never part of this guide.
 
-From the CLI:
+- Add one from the CLI with `hermes mcp add <name> ...`, or configure one in your own `config.yaml`.
+- Check what is configured with `hermes mcp list`, test it with `hermes mcp test <name>`, and change it with `hermes mcp configure <name>`.
+- Put credentials in `.env`, never in `config.yaml` or in anything you publish.
+- Because a server can expose many tools, enable only the ones the agent needs.
 
-```bash
-hermes mcp add filesystem --command npx --args -y @modelcontextprotocol/server-filesystem /path/to/folder
-hermes mcp add deepwiki --url https://mcp.deepwiki.com/mcp
-hermes mcp add linear --url https://mcp.linear.app/mcp --auth oauth
-```
-
-For a stdio server, `--args` must come last. For an HTTP server that needs a bearer token, Hermes can prompt and store it in `.env` as `MCP_<NAME>_API_KEY` with only a `${VAR}` reference in `config.yaml`.
-
-Or add it directly to `config.yaml`:
-
-```yaml
-mcp_servers:
-  filesystem:
-    command: npx
-    args:
-      - "-y"
-      - "@modelcontextprotocol/server-filesystem"
-      - "/path/to/folder"
-    enabled: true
-```
-
-Remote HTTP example (placeholder URL):
-
-```yaml
-mcp_servers:
-  example:
-    url: https://mcp.example.com/mcp
-    enabled: true
-```
-
-### Inspect and test
-
-```bash
-hermes mcp list
-hermes mcp get <name>
-hermes mcp test <name>
-hermes mcp configure <name>
-```
-
-`hermes mcp add` connects, lists the server's tools, and asks whether to enable all of them or select a subset. The selection is saved in `mcp_servers.<name>.tools.include`. For large servers, use `tools.exclude` with glob patterns so tools added later stay enabled:
-
-```yaml
-mcp_servers:
-  example:
-    url: https://mcp.example.com/mcp
-    enabled: true
-    tools:
-      exclude:
-        - "delete_*"
-        - "*_admin"
-```
-
-After adding or changing a server, start a new session or run `/reload mcp` to load it into a running session. If a server cannot be reached, Hermes can save it disabled so you can fix it and run `hermes mcp test <name>` later.
-
-### Secrets and environment
-
-String values in a server entry can reference environment variables with `${VAR}` or `${env:VAR}`; both resolve from the active agent's secret scope (falling back to the process environment). Put secrets in the agent's `.env`. Never paste a real token into `config.yaml` in a public repository.
-
-See the [MCP Config Reference](https://hermesagent.com/docs/reference/mcp-config-reference) for keys such as `timeout`, `connect_timeout`, `protocol`, `trust`, `sampling`, `elicitation`, and `tools`.
-
-### Why scoping matters
-
-An MCP server can expose many tools. Loading all of them into every agent wastes context and can slow responses. If you run multiple agents, give each only the tools it needs:
-
-- A planning/research agent: inspection, search, and read-only tools.
-- An execution agent: edit/save/apply tools, plus the specific generation tools it owns.
-- An auditor: read-only inspection and verification tools.
-- A monitor: state/health/console tools.
-
-This is a configuration choice, not a security boundary by itself; pair it with `trust` and approval settings. See the [MCP](https://hermesagent.com/docs/user-guide/features/mcp) page.
+The exact commands and keys are documented on the official [MCP](https://hermesagent.com/docs/user-guide/features/mcp) page and [MCP Config Reference](https://hermesagent.com/docs/reference/mcp-config-reference); follow those rather than copying an example from anywhere else.
 
 ## 7. Skills
 

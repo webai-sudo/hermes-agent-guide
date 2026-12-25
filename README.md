@@ -2,7 +2,7 @@
 
 A practical, plain-language guide to setting up [Hermes Agent](https://hermesagent.com) on Windows (with notes for macOS and Linux), using either the **Desktop app** or the **CLI**.
 
-It covers installation, first run, configuration, agents/profiles, MCP servers, secrets and privacy, updates, and troubleshooting. It is a summary of the official documentation, not a replacement for it.
+It covers installation, first run, configuration, agents/profiles, secrets and privacy, updates, and troubleshooting. It is a summary of the official documentation, not a replacement for it.
 
 > **Source of truth:** the official Hermes Agent docs at <https://hermesagent.com/docs/>.
 > **Last verified:** 2026-12-25.
@@ -13,7 +13,7 @@ It covers installation, first run, configuration, agents/profiles, MCP servers, 
 - You are installing Hermes for the first time and want the short path.
 - You have the Desktop app but are not sure where settings live.
 - You prefer the terminal and want the core commands without reading every page.
-- You want to add a model provider, create a second agent, or connect an MCP server without guessing.
+- You want to add a model provider or create a second agent without guessing.
 - You want to know what is private, what belongs in `.env`, and what must never be committed.
 
 It is not an exhaustive reference. For every option, the official docs are authoritative.
@@ -41,8 +41,7 @@ Full paths: [Desktop guide](docs/desktop.md) · [CLI guide](docs/cli.md) · [Con
 | Choose a model/provider | `hermes model` (CLI) or **Settings → Model** (Desktop). |
 | Change a setting | `hermes config set KEY VALUE` (or the Desktop settings UI). |
 | Add a second agent | `hermes profile create coder`, then `coder chat`. |
-| Connect an MCP server | `hermes mcp add <name> ...`, then `hermes mcp configure <name>` if you need to choose tools. |
-| Check for problems | `hermes doctor`, `hermes config check`, `hermes mcp list`. |
+| Check for problems | `hermes doctor`, `hermes config check`. |
 | Update | `hermes update` (source install) or the app's Update control (bundled desktop). |
 
 ## What is in this repository
@@ -52,11 +51,10 @@ Full paths: [Desktop guide](docs/desktop.md) · [CLI guide](docs/cli.md) · [Con
 | [README.md](README.md) | This page: quick start, map, privacy rules, links. |
 | [docs/desktop.md](docs/desktop.md) | The Desktop app: install, first run, workspace, settings, remote machines, updates, uninstall. |
 | [docs/cli.md](docs/cli.md) | The CLI: install, sessions, resume, worktrees, skills, plugins, background tasks. |
-| [docs/configuration.md](docs/configuration.md) | `config.yaml` vs `.env`, `hermes config`, profiles/agents, MCP servers, skills, security. |
+| [docs/configuration.md](docs/configuration.md) | `config.yaml` vs `.env`, `hermes config`, profiles/agents, skills, security, backups. |
 | [docs/windows.md](docs/windows.md) | Windows-specific install, terminal, UTF-8, PATH, diagnostics, and common failures. |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | First checks and a symptom → likely cause → fix table. |
 | [examples/config.example.yaml](examples/config.example.yaml) | Minimal, commented `config.yaml` example. No real keys. |
-| [examples/mcp.example.yaml](examples/mcp.example.yaml) | Stdio and HTTP MCP examples with placeholders. |
 | [LICENSE](LICENSE) | MIT license for this guide. |
 
 ## Privacy and secrets — read before you add a key
@@ -78,7 +76,7 @@ These are safe starting points, not requirements:
 - Use the model/provider you already have access to. A free tier is fine for trying things.
 - Keep approvals in the default **smart** mode until you understand the risk. `approvals.mode: off` disables all safety prompts — do not use it on a machine with important files.
 - Keep one agent per purpose. If you need a coding agent, a research agent, and a personal assistant, create separate profiles; do not point two agents at the same Hermes home.
-- Add MCP servers only for tools you actually need, and scope their tools if the server exposes a large surface.
+- Keep installed tools to what the agent actually needs.
 - Back up before a big change: `hermes backup` (includes credentials) or `hermes profile export <name>` (excludes credentials).
 
 ## Documentation map
@@ -88,8 +86,6 @@ These are safe starting points, not requirements:
 - [CLI Interface](https://hermesagent.com/docs/user-guide/cli)
 - [Hermes Agent Configuration](https://hermesagent.com/docs/user-guide/configuration)
 - [Agents: Running Multiple Agents](https://hermesagent.com/docs/user-guide/profiles)
-- [MCP (Model Context Protocol)](https://hermesagent.com/docs/user-guide/features/mcp)
-- [MCP Config Reference](https://hermesagent.com/docs/reference/mcp-config-reference)
 - [Security](https://hermesagent.com/docs/user-guide/security)
 - [Updating & Uninstalling](https://hermesagent.com/docs/getting-started/updating)
 - [Windows (Native) Guide](https://hermesagent.com/docs/user-guide/windows-native)

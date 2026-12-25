@@ -13,13 +13,13 @@ hermes --version
 hermes doctor
 hermes config check
 hermes profile list
-hermes mcp list
+hermes doctor
 ```
 
 - `hermes doctor` reports missing components, configuration problems, and storage issues.
 - `hermes config check` reports missing options and stale saved selections; `hermes config migrate` adds missing options interactively.
 - `hermes profile list` shows which agents exist and which gateway/alias they use.
-- `hermes mcp list` shows configured MCP servers and whether they are enabled.
+- `hermes doctor` shows configured MCP servers and whether they are enabled.
 
 For an MCP problem, test the server directly:
 
@@ -38,7 +38,7 @@ For a desktop problem, also check the app's update/log areas and confirm whether
 | `API key not set` | No provider credential for the selected model | Run `hermes model` or `hermes setup --portal`. Store keys in `.env`, not `config.yaml`. Use `hermes config set` for supported fields. |
 | Config changed but behavior unchanged | Wrong agent/profile/home, or a CLI override | Check `hermes config get KEY`, `hermes profile list`, and the session's agent. Remember CLI args override config for that invocation. |
 | Missing options after an update | Config schema advanced | `hermes config check`, then `hermes config migrate`. Keep a backup before migrating. |
-| MCP server not connecting | Server command/URL wrong, dependency missing, auth missing, or disabled | `hermes mcp list`, `hermes mcp test <name>`, `hermes mcp get <name>`. For stdio, check the command and `--args` order (`--args` last). For OAuth, run `hermes mcp login <name>` or use the desktop authorize flow. Start a new session or `/reload mcp`. |
+| MCP server not connecting | Server command/URL wrong, dependency missing, auth missing, or disabled | `hermes doctor`, `hermes mcp test <name>`, `hermes mcp get <name>`. For stdio, check the command and `--args` order (`--args` last). For OAuth, run `hermes mcp login <name>` or use the desktop authorize flow. Start a new session or `/reload mcp`. |
 | MCP tools not visible | Tool selection excludes them, server disabled, or session not reloaded | `hermes mcp configure <name>`; check `tools.include`/`tools.exclude`; start a new session or `/reload mcp`. |
 | MCP tool call hangs or times out | Server slow/unavailable, timeout too low | Check `hermes mcp test`; raise `timeout`/`connect_timeout` in the server entry if appropriate; fix the server. Do not raise timeouts to mask a broken server. |
 | Gateway not running after restart | Service/task failed, group policy, or profile mismatch | `hermes gateway status`; inspect `Hermes_Gateway` / `Hermes_Gateway_<profile>` with `schtasks /Query /TN ... /V /FO LIST`; check logs. |
@@ -79,7 +79,7 @@ Do not paste API keys, tokens, session cookies, or private file contents into a 
 hermes doctor                 # overall diagnosis
 hermes config check           # config/schema issues
 hermes config migrate         # add missing options interactively
-hermes mcp list               # MCP servers
+hermes doctor               # MCP servers
 hermes mcp test <name>        # probe one MCP server
 hermes profile list           # agents/profiles
 hermes update --check         # is a source checkout newer?

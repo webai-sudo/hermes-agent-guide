@@ -150,7 +150,7 @@ hermes plugins update <plugin-name>
 hermes plugins remove <plugin-name>
 ```
 
-Portable packages remain disabled until explicitly enabled. Hermes loads portable Agent Skills and stdio MCP entries; check the plugin developer guide for the exact supported subset.
+Portable packages remain disabled until explicitly enabled. Check the plugin developer guide for the exact supported subset.
 
 ## 7. Background tasks and quiet mode
 
